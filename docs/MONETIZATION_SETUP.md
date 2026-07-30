@@ -40,6 +40,25 @@ Unit ID override (opsiyonel, EAS Secrets / `.env` — bkz. `.env.example`):
 
 `__DEV__` → Google test unit ID; release → production unit’ler.
 
+### app-ads.txt (AdMob uygulama doğrulama)
+
+Satır (publisher ile birebir):
+
+```
+google.com, pub-4628962707131944, DIRECT, f08c47fec0942fa0
+```
+
+Yayın yerleri (ikisi de olmalı):
+
+| URL | Neden |
+|-----|--------|
+| https://mertsavas97-spec.github.io/app-ads.txt | Alan kökü (IAB) |
+| https://mertsavas97-spec.github.io/benkimim/app-ads.txt | ASC Marketing URL yolu — repo `docs/app-ads.txt` |
+
+ASC **Marketing URL** = `https://mertsavas97-spec.github.io/benkimim/`  
+AdMob uygulama ayarındaki developer/website URL aynı domain.  
+`docs/` push → Pages deploy → AdMob’da **Check for updates**. IPA gerekmez.
+
 ### Hâlâ manuel
 
 1. AdMob’da uygulama / birimler **Active** mi kontrol et.
@@ -47,6 +66,7 @@ Unit ID override (opsiyonel, EAS Secrets / `.env` — bkz. `.env.example`):
 3. Store listelerinde “Reklam içerir” beyanı.
 4. Privacy Policy’de reklam + IAP maddesi.
 5. GDPR/UMP (AB) istersen ayrı consent SDK (v1’de yok).
+6. `app-ads.txt` doğrulaması (yukarı) — yeni binary gerekmez.
 
 ---
 
